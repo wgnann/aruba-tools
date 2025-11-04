@@ -21,7 +21,7 @@ class ArubaAPI:
         self.token = tmp["_global_result"]["X-CSRF-Token"]
 
     def apdatabase(self):
-        url = 'https://{host}:4343/v1/configuration/object/apdatabase?config_path={config_path}'.format(host=self.host, config_path=self.config_path)
+        url = 'https://{host}:4343/v1/configuration/object/apdatabase?config_path={config_path}&count=1000'.format(host=self.host, config_path=self.config_path)
         headers = {'X-CSRF-Token': self.token}
         response = requests.get(url, headers=headers, cookies=self.cookies)
         tmp = json.loads(response.text)
