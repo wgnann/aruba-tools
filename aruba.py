@@ -26,3 +26,12 @@ class ArubaAPI:
         response = requests.get(url, headers=headers, cookies=self.cookies)
         tmp = json.loads(response.text)
         return tmp
+
+    def vapinfo(self):
+        url = 'https://{host}:4343/v1/configuration/object/virtual_ap?config_path={config_path}'.format(host=self.host, config_path=self.config_path)
+        headers = {'X-CSRF-Token': self.token}
+        response = requests.get(url, headers=headers, cookies=self.cookies)
+        tmp = json.loads(response.text)
+        return tmp
+
+#        url = 'https://{host}:4343/v1/configuration/showcommand?command=show%20provisioning-ap-list-webui&supressILI=true&@@1769187308200'
